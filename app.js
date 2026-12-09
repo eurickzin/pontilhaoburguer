@@ -59,7 +59,7 @@ function renderProducts() {
 async function loadPublicMenu() {
   productsEl.innerHTML = '<div class="no-results">Carregando cardápio...</div>';
 
-  const { data, error } = await window.supabaseClient
+  const { data, error } = await window.pontilhaoClient
     .from("produtos")
     .select("id,nome,categoria,preco,descricao,foto_url,selo,disponivel")
     .eq("disponivel", true)
@@ -199,6 +199,10 @@ function sendOrder() {
     showToast("Configure o número do WhatsApp da lanchonete em app.js");
     return;
   }
+  if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
+    showToast("Pedido de teste: nenhum WhatsApp foi enviado.");
+    return;
+  }
   window.open(
     `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
     "_blank",
@@ -295,7 +299,7 @@ const ownerPassword = document.querySelector("#ownerPassword");
 const OWNER_EMAIL = "allanaraujo58917@gmail.com";
 
 async function openOwnerLogin() {
-  const { data, error } = await window.supabaseClient.auth.getSession();
+  const { data, error } = await window.pontilhaoClient.auth.getSession();
 
   if (!error && data.session) {
     window.location.href = "admin.html";
@@ -325,7 +329,7 @@ ownerForm.addEventListener("submit", async (event) => {
   submitButton.disabled = true;
 
   try {
-    const { data, error } = await window.supabaseClient.auth.signInWithPassword({
+    const { data, error } = await window.pontilhaoClient.auth.signInWithPassword({
       email: ownerEmail.value.trim(),
       password: ownerPassword.value,
     });
@@ -333,7 +337,7 @@ ownerForm.addEventListener("submit", async (event) => {
     if (error) throw error;
 
     if (data.user?.email?.toLowerCase() !== OWNER_EMAIL) {
-      await window.supabaseClient.auth.signOut();
+      await window.pontilhaoClient.auth.signOut();
       throw new Error("Esta conta não tem autorização para acessar o painel.");
     }
 

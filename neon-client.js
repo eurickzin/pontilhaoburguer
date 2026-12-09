@@ -1,0 +1,6 @@
+// Same-origin API. No database credentials are sent to the browser.
+async function request(action,method="GET",body,id){try{const url=new URL("/api/menu",location.origin);url.searchParams.set("action",action);if(id!=null)url.searchParams.set("id",id);const options={method,credentials:"same-origin",signal:AbortSignal.timeout(15000)};if(body!==undefined){options.headers={"Content-Type":"application/json"};options.body=JSON.stringify(body)}const r=await fetch(url,options);return await r.json()}catch{return {data:null,error:{message:"Não foi possível conectar ao servidor."}}}}
+window.pontilhaoClient={
+ auth:{getSession:()=>request("session"),signInWithPassword:b=>request("login","POST",b),signOut:()=>request("logout","POST",{})},
+ from(table){if(table!=="produtos")throw Error("Invalid table");let action="products",method="GET",payload,id;const q={select(){return q},eq(key,value){if(key==="disponivel"&&value===true&&method==="GET")action="menu";else if(key==="id")id=value;else throw Error("Invalid filter");return q},order(){return q},single(){return q},insert(b){method="POST";payload=b;return q},update(b){method="PATCH";payload=b;return q},delete(){method="DELETE";return q},then(resolve,reject){return request(action,method,payload,id).then(resolve,reject)}};return q}
+};

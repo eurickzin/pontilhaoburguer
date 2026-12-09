@@ -1,5 +1,10 @@
 {
   "dependencies": {
-    "@supabase/supabase-js": "^2.117.3"
+    "@neondatabase/serverless": "1.2.2",
+    "bcryptjs": "3.0.3"
+  },
+  "scripts": {
+    "dev": "node --env-file=.env.local server-local.cjs",
+    "check": "node --check api/menu.js && node --check neon-client.js && node --check app.js && node --check admin.js"
   }
 }

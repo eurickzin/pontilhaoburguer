@@ -60,11 +60,11 @@ function showToast(message) {
 }
 
 async function verifyOwnerSession() {
-  const { data, error } = await window.supabaseClient.auth.getSession();
+  const { data, error } = await window.pontilhaoClient.auth.getSession();
   const email = data.session?.user?.email?.toLowerCase();
 
   if (error || !data.session || email !== OWNER_EMAIL) {
-    await window.supabaseClient.auth.signOut();
+    await window.pontilhaoClient.auth.signOut();
     window.location.replace("index.html?admin=login");
     return false;
   }
@@ -73,7 +73,7 @@ async function verifyOwnerSession() {
 }
 
 async function loadProducts() {
-  const { data, error } = await window.supabaseClient
+  const { data, error } = await window.pontilhaoClient
     .from("produtos")
     .select("*")
     .order("id", { ascending: true });
@@ -95,14 +95,14 @@ async function saveProduct(product) {
   let query;
 
   if (product.id) {
-    query = window.supabaseClient
+    query = window.pontilhaoClient
       .from("produtos")
       .update(payload)
       .eq("id", product.id)
       .select()
       .single();
   } else {
-    query = window.supabaseClient
+    query = window.pontilhaoClient
       .from("produtos")
       .insert(payload)
       .select()
@@ -129,7 +129,7 @@ async function saveProduct(product) {
 }
 
 async function toggleProduct(product) {
-  const { data, error } = await window.supabaseClient
+  const { data, error } = await window.pontilhaoClient
     .from("produtos")
     .update({ disponivel: !product.active })
     .eq("id", product.id)
@@ -152,7 +152,7 @@ async function toggleProduct(product) {
 async function deleteProduct(product) {
   if (!window.confirm(`Excluir "${product.name}" do cardápio?`)) return;
 
-  const { error } = await window.supabaseClient
+  const { error } = await window.pontilhaoClient
     .from("produtos")
     .delete()
     .eq("id", product.id);
@@ -306,7 +306,7 @@ function updateImagePreview() {
 }
 
 document.querySelector("#adminLogout").addEventListener("click", async () => {
-  const { error } = await window.supabaseClient.auth.signOut();
+  const { error } = await window.pontilhaoClient.auth.signOut();
 
   if (error) {
     showToast("Não foi possível encerrar a sessão.");
