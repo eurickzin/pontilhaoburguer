@@ -85,3 +85,40 @@ footer .footer-slogan{border-left:1px solid #967338;padding:7px 0 7px 20px;line-
 .contact-section{padding:40px var(--gutter) 44px}.contact-grid{grid-template-columns:1fr;gap:14px}.contact-card{grid-template-columns:40px minmax(0,1fr);padding:21px 17px;gap:12px;border-radius:16px}.contact-icon{width:40px;height:40px;border-radius:11px}.contact-icon svg{width:22px;height:22px}.contact-content{padding-left:12px;gap:10px}.contact-content h3{font-size:10px;letter-spacing:1px}.contact-location address{font-size:14px}.contact-card .contact-days{font-size:17px}.contact-phone{font-size:14px;min-height:45px}.contact-card .contact-map{min-height:44px}.contact-time{font-size:16px}.contact-card .contact-intro{font-size:12px}
 footer{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:18px;padding:26px var(--gutter) 34px}footer .footer-brand .brand-logo{width:66px;height:66px}footer .footer-slogan{padding-left:17px;line-height:1.65;font-size:10px;letter-spacing:1.2px}footer .footer-links{grid-column:1/-1;display:grid;grid-template-columns:1fr;gap:9px;padding:0}.footer-links a{min-height:48px}.footer-links b{font-size:12px}.footer-links small{font-size:10px}footer>span:last-child{grid-column:1/-1;width:100%;text-align:center;border-top:1px solid #ffffff19;padding-top:15px;font-size:8px}body.has-mobile-cart footer{padding-bottom:104px}}
 @media(max-width:370px){.contact-card{grid-template-columns:34px minmax(0,1fr);padding:17px 12px;gap:9px}.contact-icon{width:34px;height:34px}.contact-icon svg{width:19px;height:19px}.contact-content{padding-left:9px}.contact-phone{gap:6px;padding:9px 7px;font-size:13px}.contact-phone>svg{width:16px;height:16px}.contact-content h3{font-size:9px}.contact-time{padding:8px 10px}}
+
+/* Pontilhao Burguer: geometria reta em toda a interface. */
+*, *::before, *::after {
+  border-radius: 0 !important;
+}
+
+/* Square selection controls retain native radio keyboard and form semantics. */
+.order-details .choice-option input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 1px solid #968674;
+  background: transparent;
+  color: #986717;
+}
+.order-details .choice-option input[type="radio"]::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  transform: scale(0);
+}
+.order-details .choice-option input[type="radio"]:checked::before {
+  transform: scale(1);
+}
+.dark-mode .order-details .choice-option input[type="radio"] {
+  color: #e5b638;
+  border-color: #aa9675;
+}
+@media (forced-colors: active) {
+  .order-details .choice-option input[type="radio"] { appearance: auto; }
+}

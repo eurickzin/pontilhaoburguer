@@ -40,3 +40,8 @@ body.admin-dark{background:#211e1d;color:#f8f6f0;--line:#49433d;--paper:#211e1d}
   .status-toggle,.product-actions{display:none!important}
 }
 @media(max-width:720px){.admin-top-actions{gap:7px}.theme-button{padding:7px 8px;font-size:7px}.preview-link{gap:4px;font-size:8px}}
+
+/* Pontilhao Burguer: geometria reta em toda a interface. */
+*, *::before, *::after {
+  border-radius: 0 !important;
+}
