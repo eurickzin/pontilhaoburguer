@@ -135,6 +135,7 @@
               </div>
               <span class="bag-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Zm4 0a3 3 0 0 1 6 0"/></svg></span><button class="cart-modal-close" id="closeCart" type="button" aria-label="Fechar sacola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
             </div>
+            <div class="cart-body" tabindex="0" role="region" aria-label="Itens e dados do pedido">
             <div class="cart-items" id="cartItems">
               <div class="empty-cart">
                 <div class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div>
@@ -218,7 +219,9 @@
                 placeholder="Algum detalhe sobre o pedido? (opcional)"
               ></textarea>
             </div>
+            </div>
             <div class="cart-footer">
+              <span class="cart-scroll-note">Role para ver todos os campos do pedido.</span>
               <div class="subtotal">
                 <span>Subtotal</span><strong id="subtotal">R$ 0,00</strong>
               </div>
