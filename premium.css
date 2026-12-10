@@ -283,3 +283,14 @@ body.dark-mode .cart-panel {--cart-ink:#fff5e7;--cart-muted:#cbbda8;--cart-line:
 .menu-section .product-media::after{background:linear-gradient(transparent,#17141166)}
 .menu-section .add-btn{min-width:44px;min-height:44px}
 .menu-section .product-info p{overflow-wrap:anywhere}
+
+/* Visual transition from the menu to Nossa casa. */
+.section-transition{display:flex;align-items:center;justify-content:center;gap:12px;padding:clamp(22px,3vw,42px) var(--gutter);background:var(--paper)}
+.section-transition::before,.section-transition::after{content:"";height:1px;flex:1;max-width:180px;background:linear-gradient(90deg,transparent,#b58a3a99)}
+.section-transition::after{transform:scaleX(-1)}
+.section-transition span{width:7px;height:7px;flex:none;background:#b58a3a;transform:rotate(45deg)}
+.dark-mode .section-transition{background:#1c1915}
+.dark-mode .section-transition::before,.dark-mode .section-transition::after{background:linear-gradient(90deg,transparent,#d4ac5a99)}
+.dark-mode .section-transition span{background:#e5b638}
+.promise#sobre{margin-top:0;border:1px solid #b58a3a55}
+@media(max-width:720px){.section-transition{padding:23px var(--gutter)}.section-transition::before,.section-transition::after{max-width:115px}}
