@@ -7,7 +7,7 @@ const cart = new Map();
 let activeCategory = "Tudo";
 let searchTerm = "";
 const money = (value) =>
-  new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(
+  new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: Number.isInteger(Math.round(Number(value) * 100) / 100) ? 0 : 2, maximumFractionDigits: 2 }).format(
     value,
   );
 const escapeHtml = (value) =>
@@ -35,26 +35,17 @@ function renderCategories() {
       }),
   );
 }
+function isBeverage(p) { return p.category.trim().toLocaleLowerCase("pt-BR") === "bebidas"; }
 function renderProducts() {
-  const filtered = productsData.filter(
-    (p) =>
-      p.active !== false &&
-      (activeCategory === "Tudo" || p.category === activeCategory) &&
-      `${p.name} ${p.description} ${p.category}`
-        .toLowerCase()
-        .includes(searchTerm),
-  );
-  productsEl.innerHTML = filtered.length
-    ? filtered
-        .map(
-          (p) =>
-            `<article class="product-card">${p.badge ? `<span class="badge">${escapeHtml(p.badge)}</span>` : ""}<img class="product-photo" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy"/><div class="product-info"><span class="product-category">${escapeHtml(p.category)}</span><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.description)}</p><div class="product-bottom"><span class="price">${money(p.price)}</span><button class="add-btn" aria-label="Adicionar ${escapeHtml(p.name)}" data-add="${escapeHtml(p.id)}">+</button></div></div></article>`,
-        )
-        .join("")
-    : '<div class="no-results">Não encontramos esse item. Tente outra busca.</div>';
-  document
-    .querySelectorAll("[data-add]")
-    .forEach((button) => (button.onclick = () => addItem(button.dataset.add)));
+  const filtered = productsData.filter(p => p.active !== false && (activeCategory === "Tudo" || p.category === activeCategory) && `${p.name} ${p.description} ${p.category}`.toLowerCase().includes(searchTerm));
+  const foods = filtered.filter(p => !isBeverage(p));
+  const drinks = filtered.filter(isBeverage);
+  const addButton = p => `<button class="add-btn" aria-label="Adicionar ${escapeHtml(p.name)}" data-add="${escapeHtml(p.id)}">+</button>`;
+  productsEl.hidden = !foods.length && drinks.length > 0;
+  productsEl.innerHTML = foods.length ? foods.map(p => `<article class="product-card">${p.badge ? `<span class="badge">${escapeHtml(p.badge)}</span>` : ""}<div class="product-media"><img class="product-photo" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="eager" decoding="async"/></div><div class="product-info"><span class="product-category">${escapeHtml(p.category)}</span><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.description)}</p><div class="product-bottom"><span class="price">${money(p.price)}</span>${addButton(p)}</div></div></article>`).join("") : drinks.length ? "" : '<div class="no-results">Não encontramos esse item. Tente outra busca.</div>';
+  document.querySelector("#beverages").hidden = !drinks.length;
+  document.querySelector("#beverageList").innerHTML = drinks.map(p => `<article class="beverage-row"><div><h4>${escapeHtml(p.name)}</h4>${p.description ? `<p>${escapeHtml(p.description)}</p>` : ""}</div><span class="price">${money(p.price)}</span>${addButton(p)}</article>`).join("");
+  document.querySelectorAll("[data-add]").forEach(button => button.onclick = () => addItem(button.dataset.add));
 }
 async function loadPublicMenu() {
   productsEl.innerHTML = '<div class="no-results">Carregando cardápio...</div>';
@@ -120,7 +111,7 @@ function renderCart() {
   const entries = [...cart.entries()];
   if (!entries.length) {
     list.innerHTML =
-      '<div class="empty-cart"><div class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div><strong>Sua sacola tá esperando</strong><span>Escolha um lanche pra começar.</span></div>';
+      '<div class="empty-cart"><div class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div><strong>Sua sacola está vazia</strong><span>Escolha um item para começar.</span></div>';
   } else {
     list.innerHTML = entries
       .map(([id, { qty }]) => {
@@ -139,6 +130,9 @@ function renderCart() {
   document.querySelector("#mobileCount").textContent = count;
   document.querySelector("#mobileSubtotal").textContent = money(total);
   document.querySelector("#checkout").disabled = count === 0;
+  document.querySelector("#cartPanel").classList.toggle("cart-empty", count === 0);
+  document.querySelector(".order-details").hidden = count === 0;
+  document.querySelector(".cart-footer").hidden = count === 0;
   document
     .querySelector("#mobileCartBar")
     .classList.toggle("visible", count > 0);
@@ -292,67 +286,32 @@ themeToggle.addEventListener("click", () => {
   localStorage.setItem("pontilhao-theme", isDark ? "dark" : "light");
 });
 
-const ownerDialog = document.querySelector("#ownerAccessDialog");
-const ownerForm = document.querySelector("#ownerAccessForm");
-const ownerEmail = document.querySelector("#ownerEmail");
-const ownerPassword = document.querySelector("#ownerPassword");
-const OWNER_EMAIL = "allanaraujo58917@gmail.com";
 
-async function openOwnerLogin() {
-  const { data, error } = await window.pontilhaoClient.auth.getSession();
-
-  if (!error && data.session) {
-    window.location.href = "admin.html";
-    return;
-  }
-
-  ownerForm.reset();
-  document.querySelector("#ownerDialogTitle").innerHTML =
-    "Área do <em>proprietário</em>";
-  document.querySelector("#ownerDialogMessage").textContent =
-    "Entre com o e-mail e a senha cadastrados pelo proprietário.";
-  document.querySelector("#ownerSubmit").textContent = "ENTRAR NO PAINEL";
-  document.querySelector("#ownerAuthError").hidden = true;
-  ownerDialog.showModal();
-  ownerEmail.focus();
-}
-
-document.querySelector("#ownerAccess").addEventListener("click", openOwnerLogin);
-document.querySelector("#closeOwnerDialog").addEventListener("click", () => ownerDialog.close());
-
-ownerForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-
-  const errorEl = document.querySelector("#ownerAuthError");
-  const submitButton = document.querySelector("#ownerSubmit");
-  errorEl.hidden = true;
-  submitButton.disabled = true;
-
-  try {
-    const { data, error } = await window.pontilhaoClient.auth.signInWithPassword({
-      email: ownerEmail.value.trim(),
-      password: ownerPassword.value,
-    });
-
-    if (error) throw error;
-
-    if (data.user?.email?.toLowerCase() !== OWNER_EMAIL) {
-      await window.pontilhaoClient.auth.signOut();
-      throw new Error("Esta conta não tem autorização para acessar o painel.");
-    }
-
-    window.location.href = "admin.html";
-  } catch (authError) {
-    errorEl.textContent =
-      authError.message === "Invalid login credentials"
-        ? "E-mail ou senha incorretos."
-        : authError.message || "Não foi possível entrar. Tente novamente.";
-    errorEl.hidden = false;
-  } finally {
-    submitButton.disabled = false;
-  }
+const navToggle = document.querySelector("#mobileNavToggle");
+const mobileNav = document.querySelector("#mobileNav");
+function closeNav() { mobileNav.hidden = true; navToggle.setAttribute("aria-expanded", "false"); navToggle.setAttribute("aria-label", "Abrir menu"); }
+navToggle.addEventListener("click", () => {
+  if (!mobileNav.hidden) return closeNav();
+  mobileNav.hidden = false; navToggle.setAttribute("aria-expanded", "true"); navToggle.setAttribute("aria-label", "Fechar menu");
 });
-
-if (new URLSearchParams(window.location.search).get("admin") === "login") {
-  openOwnerLogin();
+mobileNav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeNav));
+document.addEventListener("keydown", event => { if (event.key === "Escape" && !mobileNav.hidden) { closeNav(); navToggle.focus(); } });
+document.querySelector("#headerCart").addEventListener("click", closeNav);
+window.matchMedia("(max-width: 720px)").addEventListener("change", closeNav);
+const openingClock = new Intl.DateTimeFormat("en-US", {timeZone:"America/Fortaleza", weekday:"short", hour:"2-digit", minute:"2-digit", hourCycle:"h23"});
+function openingStatus(now = new Date()) {
+  const parts = Object.fromEntries(openingClock.formatToParts(now).map(p => [p.type,p.value]));
+  const day = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(parts.weekday);
+  const hour = Number(parts.hour);
+  if(day !== 1 && hour >= 18 && hour < 23) return {open:true,text:"Aberto agora · até 23h"};
+  if(day !== 1 && hour < 18) return {open:false,text:"Abre hoje às 18h"};
+  const next = day === 0 || day === 1 ? "terça" : ["domingo","segunda","terça","quarta","quinta","sexta","sábado"][(day+1)%7];
+  return {open:false,text:"Fechado · abre "+next+" às 18h"};
 }
+function updateOpeningStatus() {
+  const status=openingStatus(); document.querySelector("#openingStatus").textContent=status.text;
+  document.querySelector(".announcement").classList.toggle("is-open",status.open);
+}
+updateOpeningStatus(); setInterval(updateOpeningStatus,30000);
+document.querySelector("#copyrightYear").textContent = new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Fortaleza",year:"numeric"}).format(new Date());
+if(new URLSearchParams(location.search).get("admin")==="login") location.replace("/admin/login");

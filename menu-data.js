@@ -6,7 +6,7 @@ const DEFAULT_PRODUCTS = [
     category: "Hambúrgueres",
     price: 9,
     description:
-      "Pão, alface, tomate, hambúrguer industrial, queijo, presunto, ovo e molho especial.",
+      "Hambúrguer na chapa, ovo, queijo, presunto, alface, tomate e molho especial no pão.",
     image: "assetspontilhao/bauru.png",
   },
   {
@@ -15,7 +15,7 @@ const DEFAULT_PRODUCTS = [
     category: "Hambúrgueres",
     price: 13,
     description:
-      "Pão, alface, tomate, bacon, hambúrguer industrial, queijo, presunto, ovo e molho especial.",
+      "Bacon, hambúrguer na chapa, queijo, presunto, ovo, alface, tomate e molho especial no pão.",
     image: "assetspontilhao/xbacon.jpg",
   },
   {
@@ -24,7 +24,7 @@ const DEFAULT_PRODUCTS = [
     category: "Hambúrgueres",
     price: 15,
     description:
-      "Pão, alface, tomate, calabresa, hambúrguer industrial, queijo, presunto, ovo e molho especial.",
+      "Calabresa, hambúrguer na chapa, queijo, presunto, ovo, alface, tomate e molho especial no pão.",
     image: "assetspontilhao/xcalabresa.jpeg",
   },
   {
@@ -33,7 +33,7 @@ const DEFAULT_PRODUCTS = [
     category: "Hambúrgueres",
     price: 15,
     description:
-      "Pão, alface, tomate, bacon, hambúrguer industrial, queijo, presunto, ovo e molho especial.",
+      "Ovo, bacon, queijo, presunto, hambúrguer na chapa, alface, tomate e molho especial no pão.",
     image: "assetspontilhao/xtudo.jpeg",
   },
   {
@@ -41,7 +41,7 @@ const DEFAULT_PRODUCTS = [
     name: "Torrada",
     category: "Lanches simples",
     price: 5,
-    description: "Pão e queijo.",
+    description: "Queijo no pão.",
     image: "assetspontilhao/torrada.jpeg",
   },
   {
@@ -49,7 +49,7 @@ const DEFAULT_PRODUCTS = [
     name: "Misto",
     category: "Lanches simples",
     price: 5,
-    description: "Pão, queijo e presunto.",
+    description: "Presunto e queijo no pão.",
     image: "assetspontilhao/misto.jpeg",
   },
   {
@@ -57,7 +57,7 @@ const DEFAULT_PRODUCTS = [
     name: "Batata frita",
     category: "Porções",
     price: 20,
-    description: "Porção de batata frita.",
+    description: "Porção de batatas fritas.",
     image: "assetspontilhao/batatafrita.jpeg",
   },
   {

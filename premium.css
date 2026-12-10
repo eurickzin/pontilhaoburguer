@@ -206,3 +206,80 @@ body.dark-mode .cart-panel {--cart-ink:#fff5e7;--cart-muted:#cbbda8;--cart-line:
 
 .cart-panel .order-details .choice-group:has(input[name="paymentMethod"]){grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr) minmax(0,1fr);gap:6px}
 .cart-panel .order-details .choice-group:has(input[name="paymentMethod"]) .choice-option{padding-inline:4px;gap:5px}
+
+/* Unified dark menu and dedicated administration access. */
+[hidden]{display:none!important}
+.menu-section,.dark-mode .menu-section{--menu-bg:#171411;--menu-card:#211b15;--menu-text:#fff5e7;--menu-muted:#c9bbab;--menu-gold:#e5b638;--menu-line:#c7a35a55;background:var(--menu-bg);color:var(--menu-text);max-width:none}
+.menu-section .section-top h2{color:var(--menu-text)}
+.menu-section .section-top h2 em,.menu-section .eyebrow.dark{color:var(--menu-gold)}
+.menu-section .category-bar{border-color:var(--menu-line)}
+.menu-section .search-wrap{background:var(--menu-card);border-color:var(--menu-line);color:var(--menu-text)}
+.menu-section .search-wrap input{background:transparent;color:var(--menu-text)}
+.menu-section .search-wrap input::placeholder{color:var(--menu-muted);opacity:1}
+.menu-section .search-wrap svg{stroke:var(--menu-gold)}
+.menu-section .cat-btn{background:var(--menu-card);border-color:var(--menu-line);color:var(--menu-text)}
+.menu-section .cat-btn.active,.menu-section .cat-btn:hover{background:var(--menu-gold);border-color:var(--menu-gold);color:#211b15}
+.menu-catalog{min-width:0}
+.menu-section .product-card{background:var(--menu-card);color:var(--menu-text);border:1px solid var(--menu-line);box-shadow:none;transition:transform .18s,border-color .18s}
+.menu-section .product-card:hover{transform:translateY(-2px);border-color:#cda54f}
+.menu-section .product-media{position:relative;overflow:hidden;width:100%;aspect-ratio:1.6;background:#2d241a}
+.menu-section .product-photo{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:1.6}
+.menu-section .product-media::after{content:"";position:absolute;inset:55% 0 0;pointer-events:none;background:linear-gradient(transparent,#17141145)}
+.menu-section .product-info h3,.menu-section .price{color:var(--menu-text)}
+.menu-section .product-category{color:var(--menu-gold)}
+.menu-section .product-info p,.menu-section .no-results{color:var(--menu-muted)}
+.menu-section .add-btn{background:var(--menu-gold);color:#211b15}
+.menu-section .add-btn:hover{background:#ffdb83;color:#211b15}
+.menu-section .add-btn:focus-visible,.menu-section .cat-btn:focus-visible{outline-color:#f1c968}
+.beverages{margin-top:34px;border-top:1px solid var(--menu-line);padding-top:22px}
+.products[hidden]+.beverages{margin-top:0;padding-top:0;border-top:0}
+.beverages h3{font:600 32px/1.2 "Oswald",sans-serif;color:var(--menu-text);margin:0 0 15px}
+.beverage-list{border:1px solid var(--menu-line);background:var(--menu-card)}
+.beverage-row{display:grid;grid-template-columns:minmax(0,1fr) auto 42px;gap:14px;align-items:center;padding:15px 16px;border-bottom:1px solid var(--menu-line)}
+.beverage-row:last-child{border-bottom:0}
+.beverage-row h4{margin:0;font:700 15px/1.35 "DM Sans",sans-serif;color:var(--menu-text);overflow-wrap:anywhere}
+.beverage-row p{margin:5px 0 0;font-size:12px;line-height:1.5;color:var(--menu-muted)}
+.beverage-row .price{white-space:nowrap;font-size:17px}
+.beverage-row .add-btn{width:42px;height:42px}
+.cart-empty .cart-body{flex:none;overflow:visible;padding-right:0;scrollbar-gutter:auto}
+.cart-empty .cart-items{margin:15px 0 0}
+.cart-empty .empty-cart{padding:18px 10px}
+.menu-section .cart-panel{align-self:start}
+.mobile-nav-toggle,.mobile-nav{display:none}
+.announcement .hours-days strong{font:700 12px/1.3 "DM Sans",sans-serif;color:#f8edd8;letter-spacing:.15px}
+.announcement .pulse{background:#bc9560;box-shadow:none;flex:none}
+.announcement.is-open .pulse{background:#82be68;box-shadow:none}
+.owner-login-page{min-height:100vh;background:radial-gradient(ellipse at 50% 0,#372b1d,#171411 70%);color:#241f18}
+.owner-login-main{min-height:100dvh;display:grid;place-items:center;padding:24px 16px}
+.owner-login-card{width:min(420px,100%);background:#fffaf0;border:1px solid #cda54f;border-top:3px solid #e5b638}
+.owner-login-card h1{font:600 34px/1.15 "Oswald",sans-serif;margin:12px 0;color:#241f18}
+.owner-login-card h1 em{font-style:normal;color:#947025}
+.owner-login-card .owner-login-brand{display:block;margin-bottom:22px}
+.owner-login-card p{font-size:13px}
+.owner-login-card label{font-size:12px}
+.owner-login-card input{min-height:46px}
+.owner-login-card .owner-submit{background:#241f18;border:1px solid #cda54f;color:#fff8e7;font:800 12px "DM Sans",sans-serif;margin-top:20px;cursor:pointer}
+.owner-login-card .owner-submit:disabled{opacity:.6}
+.owner-login-card .owner-back{display:block;margin-top:18px;color:#76541a;text-align:center;font-size:13px}
+@media(max-width:720px){
+ .mobile-nav-toggle{display:grid;place-items:center;width:42px;height:42px;padding:0;flex:none;border:1px solid #806339;background:transparent;color:#fff5e7;cursor:pointer}
+ .mobile-nav-toggle svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}
+ .mobile-nav:not([hidden]){display:flex;flex-direction:column;background:#211b15;border-bottom:1px solid #806339;padding:8px var(--gutter)}
+ .mobile-nav a{color:#fff5e7;text-decoration:none;font-size:14px;font-weight:700;padding:13px 8px}
+ .menu-section .product-card{display:grid;grid-template-columns:minmax(104px,36%) minmax(0,1fr)}
+ .menu-section .product-media{height:100%;aspect-ratio:auto;min-height:0}
+ .menu-section .product-photo{height:100%;aspect-ratio:auto}
+ .menu-section .product-info{padding:13px 12px}
+ .beverage-row{gap:10px;padding:13px 12px}
+ .beverage-row h4{font-size:14px}
+ .announcement .hours-days strong{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.menu-section .product-card{transition:none}.menu-section .product-card:hover{transform:none}}
+.menu-section .product-card{position:relative}
+@media(max-width:720px){.menu-section .product-card{grid-template-columns:1fr;min-height:0}.menu-section .product-media{aspect-ratio:1.6;height:auto;min-height:0}.menu-section .product-photo{aspect-ratio:1.6;min-height:0;height:100%}.menu-section .product-info{padding:15px}.menu-section .product-info h3{font-size:24px}.menu-section .product-info p{font-size:14px}}
+
+/* Menu controls and consistent image loading placeholder. */
+.menu-section .product-photo{background:#2d241a}
+.menu-section .product-media::after{background:linear-gradient(transparent,#17141166)}
+.menu-section .add-btn{min-width:44px;min-height:44px}
+.menu-section .product-info p{overflow-wrap:anywhere}

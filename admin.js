@@ -61,11 +61,11 @@ function showToast(message) {
 
 async function verifyOwnerSession() {
   const { data, error } = await window.pontilhaoClient.auth.getSession();
-  const email = data.session?.user?.email?.toLowerCase();
+  const email = data?.session?.user?.email?.toLowerCase();
 
-  if (error || !data.session || email !== OWNER_EMAIL) {
+  if (error || !data?.session || email !== OWNER_EMAIL) {
     await window.pontilhaoClient.auth.signOut();
-    window.location.replace("index.html?admin=login");
+    window.location.replace("/admin/login");
     return false;
   }
 
@@ -313,7 +313,7 @@ document.querySelector("#adminLogout").addEventListener("click", async () => {
     return;
   }
 
-  window.location.href = "index.html";
+  window.location.href = "/";
 });
 
 document.querySelector("#addProduct").addEventListener("click", () => openEditor());

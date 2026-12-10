@@ -24,11 +24,7 @@
     <div class="site-header">
       <div class="announcement">
         <span class="pulse"></span>
-        <div class="hours-days">
-          <small>FUNCIONAMENTO</small><strong>TERÇA A DOMINGO</strong>
-        </div>
-        <span class="hours-time">18h <i>—</i> 23h</span
-        ><span class="announce-right"
+        <div class="hours-days"><strong id="openingStatus">Terça a domingo · 18h às 23h</strong></div><span class="announce-right"
           >PEDIDOS E ATENDIMENTO <b>·</b> Feito na chapa, feito com
           carinho.</span
         >
@@ -61,9 +57,7 @@
             /></svg
           ><span class="theme-label">MODO ESCURO</span>
         </button>
-        <button class="owner-access" id="ownerAccess" type="button" aria-label="Acesso do proprietário">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9a7 7 0 0 1 14 0M18 8h4m-2-2v4"/></svg><span>ÁREA DO DONO</span>
-        </button>
+        <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
         <button class="header-cart" id="headerCart" aria-label="Abrir sacola">
           SACOLA <span id="headerCount">0</span
           ><svg viewBox="0 0 24 24" aria-hidden="true">
@@ -71,6 +65,7 @@
           </svg>
         </button>
       </header>
+      <nav id="mobileNav" class="mobile-nav" aria-label="Navegação móvel" hidden><a href="#cardapio">Cardápio</a><a href="#sobre">Nossa casa</a></nav>
     </div>
     <main id="inicio">
       <section class="hero">
@@ -114,7 +109,7 @@
             ><input
               id="search"
               type="search"
-              placeholder="Tá procurando algo?"
+              placeholder="Buscar no cardápio"
               aria-label="Buscar no cardápio"
             />
           </div>
@@ -126,7 +121,7 @@
           aria-label="Categorias do cardápio"
         ></div>
         <div class="menu-layout">
-          <div class="products" id="products" aria-live="polite"></div>
+          <div class="menu-catalog" aria-live="polite"><div class="products" id="products"></div><section id="beverages" class="beverages" aria-labelledby="beveragesTitle" hidden><h3 id="beveragesTitle">Bebidas</h3><div id="beverageList" class="beverage-list"></div></section></div>
           <aside class="cart-panel" id="cartPanel" role="dialog" aria-labelledby="cartModalHeading" tabindex="-1">
             <div class="cart-title">
               <div>
@@ -139,8 +134,8 @@
             <div class="cart-items" id="cartItems">
               <div class="empty-cart">
                 <div class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div>
-                <strong>Sua sacola tá esperando</strong
-                ><span>Escolha um lanche pra começar.</span>
+                <strong>Sua sacola está vazia</strong
+                ><span>Escolha um item para começar.</span>
               </div>
             </div>
             <div class="order-details">
@@ -192,7 +187,7 @@
                   ><input
                     type="radio"
                     name="paymentMethod"
-                    value="Pix"
+                    value="Pix" checked
                     required
                   /><span>Pix</span></label
                 ><label class="choice-option"
@@ -223,7 +218,7 @@
             <div class="cart-footer">
               <span class="cart-scroll-note">Role para ver todos os campos do pedido.</span>
               <div class="subtotal">
-                <span>Subtotal</span><strong id="subtotal">R$ 0,00</strong>
+                <span>Subtotal</span><strong id="subtotal">R$ 0</strong>
               </div>
               <p class="delivery-hint">A entrega é combinada pelo WhatsApp.</p>
               <button class="checkout" id="checkout" disabled>
@@ -314,33 +309,18 @@
           ><svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 17 10-10M8 7h9v9"/></svg></a
         >
       </div>
-      <span>COPYRIGHT 2025 PONTILHÃO BURGUER</span>
+      <span>COPYRIGHT <span id="copyrightYear"></span> PONTILHÃO BURGUER</span>
     </footer>
     <button class="cart-modal-backdrop" id="cartModalBackdrop" type="button" aria-label="Fechar sacola"></button>
-    <dialog class="owner-dialog" id="ownerAccessDialog" aria-labelledby="ownerDialogTitle">
-      <form id="ownerAccessForm">
-        <button class="owner-dialog-close" id="closeOwnerDialog" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-        <span class="kicker"><i></i> ACESSO RESTRITO</span>
-        <h2 id="ownerDialogTitle">Área do <em>proprietário</em></h2>
-        <p id="ownerDialogMessage">Entre com as credenciais do proprietário para gerenciar o cardápio.</p>
-        <label for="ownerEmail">E-mail</label><input id="ownerEmail" type="email" autocomplete="username" required />
-        <label for="ownerPassword">Senha</label><input id="ownerPassword" type="password" autocomplete="current-password" required />
-        
-        <p class="owner-auth-error" id="ownerAuthError" role="alert" hidden></p>
-        <small>Acesso restrito ao proprietário.</small>
-        <button class="button button-gold owner-submit" id="ownerSubmit" type="submit">ENTRAR NO PAINEL</button>
-      </form>
-    </dialog>
     <div class="mobile-cart-bar" id="mobileCartBar">
       <span
         ><b id="mobileCount">0</b> itens
-        <strong id="mobileSubtotal">R$ 0,00</strong></span
+        <strong id="mobileSubtotal">R$ 0</strong></span
       ><button id="mobileGoCart">VER SACOLA <span><svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 17 10-10M8 7h9v9"/></svg></span></button>
     </div>
     <div class="toast" id="toast" role="status"></div>
     <script src="neon-client.js"></script>
     <script src="menu-data.js"></script>
-    <script src="owner-auth.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
