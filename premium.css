@@ -294,3 +294,12 @@ body.dark-mode .cart-panel {--cart-ink:#fff5e7;--cart-muted:#cbbda8;--cart-line:
 .dark-mode .section-transition span{background:#e5b638}
 .promise#sobre{margin-top:0;border:1px solid #b58a3a55}
 @media(max-width:720px){.section-transition{padding:23px var(--gutter)}.section-transition::before,.section-transition::after{max-width:115px}}
+
+/* WhatsApp marks: recognizable glyphs in straight-edged brand tiles. */
+.contact-whatsapp .contact-icon{background:#17643f;border-color:#17643f;color:#fff;box-shadow:0 3px 10px #17643f24}
+.contact-whatsapp .contact-icon .whatsapp-glyph{width:24px;height:24px;stroke:none;fill:currentColor}
+.contact-phone .whatsapp-mark{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;background:#17643f;color:#fff}
+.contact-phone .whatsapp-mark .whatsapp-glyph{width:19px;height:19px;fill:currentColor;stroke:none}
+.contact-phone{gap:10px;padding-block:8px;min-height:48px}
+.dark-mode .contact-whatsapp .contact-icon,.dark-mode .contact-phone .whatsapp-mark{background:#247a50;border-color:#247a50;color:#fff}
+@media(max-width:370px){.contact-phone{gap:6px;padding-inline:6px}.contact-phone .whatsapp-mark{width:25px;height:25px;flex-basis:25px}.contact-phone .whatsapp-mark .whatsapp-glyph{width:17px;height:17px}.contact-whatsapp .contact-icon .whatsapp-glyph{width:21px;height:21px}}
