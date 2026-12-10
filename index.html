@@ -139,18 +139,18 @@
               </div>
             </div>
             <div class="order-details">
-              <h4>Seus dados para o pedido</h4>
+              <h4>Dados do pedido</h4>
               <label for="customerName">Nome</label
               ><input
                 id="customerName"
                 name="customerName"
                 type="text"
                 autocomplete="name"
-                placeholder="Como podemos te chamar?"
+                placeholder="Seu nome"
                 required
               />
               <fieldset class="choice-group">
-                <legend>Como prefere receber?</legend>
+                <legend>Recebimento</legend>
                 <label class="choice-option"
                   ><input
                     type="radio"
@@ -182,7 +182,7 @@
                 />
               </div>
               <fieldset class="choice-group">
-                <legend>Forma de pagamento</legend>
+                <legend>Pagamento</legend>
                 <label class="choice-option"
                   ><input
                     type="radio"
@@ -211,19 +211,18 @@
                 id="orderNotes"
                 name="orderNotes"
                 rows="2"
-                placeholder="Algum detalhe sobre o pedido? (opcional)"
+                placeholder="Sabor da bebida ou outros detalhes"
               ></textarea>
             </div>
             </div>
             <div class="cart-footer">
-              <span class="cart-scroll-note">Role para ver todos os campos do pedido.</span>
               <div class="subtotal">
                 <span>Subtotal</span><strong id="subtotal">R$ 0</strong>
               </div>
               <p class="delivery-hint">A entrega é combinada pelo WhatsApp.</p>
               <button class="checkout" id="checkout" disabled>
                 ENVIAR PEDIDO PELO WHATSAPP <span><svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 17 10-10M8 7h9v9"/></svg></span></button
-              ><small>Você confirma seu pedido na próxima etapa.</small>
+              ><small>Confirme o pedido pelo WhatsApp.</small>
             </div>
           </aside>
         </div>

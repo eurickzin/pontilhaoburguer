@@ -230,7 +230,8 @@ function openCart() {
   document.body.classList.add("cart-modal-open");
   cartPanel.setAttribute("aria-modal", "true");
   cartPanel.removeAttribute("aria-hidden");
-  document.querySelector("#closeCart").focus();
+  cartPanel.querySelector(".cart-body").scrollTop = 0;
+  document.querySelector("#closeCart").focus({ preventScroll: true });
 }
 function closeCart() {
   document.body.classList.remove("cart-modal-open");
@@ -255,6 +256,19 @@ document.querySelector("#cartModalBackdrop").addEventListener("click", closeCart
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && document.body.classList.contains("cart-modal-open")) {
     closeCart();
+  }
+});
+// Keep keyboard focus inside the mobile cart while it is open.
+document.addEventListener("keydown", event => {
+  if (event.key !== "Tab" || !document.body.classList.contains("cart-modal-open")) return;
+  const focusable = [...cartPanel.querySelectorAll('button, input, textarea, a[href], [tabindex="0"]')]
+    .filter(el => !el.disabled && el.tabIndex >= 0 && el.getClientRects().length && (el.type !== "radio" || el.checked || !cartPanel.querySelector('input[name="' + el.name + '"]:checked')));
+  if (!focusable.length) return;
+  const first = focusable[0], last = focusable[focusable.length - 1];
+  if (event.shiftKey && (document.activeElement === first || !cartPanel.contains(document.activeElement))) {
+    event.preventDefault(); last.focus();
+  } else if (!event.shiftKey && (document.activeElement === last || !cartPanel.contains(document.activeElement))) {
+    event.preventDefault(); first.focus();
   }
 });
 document.querySelectorAll('input[name="fulfillment"]').forEach((input) =>
